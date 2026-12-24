@@ -1,7 +1,7 @@
 #!/bin/bash
 # ==============================================================================
 # Caesar 蜜汁 Mihomo 管理工具
-# 统一管理 Mihomo 全协议入站、分流、配置还原、卸载及独立转发/Snell 服务
+# 统一管理 Mihomo 全协议入站、网络/DNS、分流、配置还原、卸载及 Realm/DNAT 转发
 # ==============================================================================
 
 set -uo pipefail
@@ -57,7 +57,7 @@ check_deps() {
 download_script() {
     local download_url="$1" target_file="$2" tmp_file
     tmp_file="$(mktemp "${target_file}.tmp.XXXXXX")" || return 1
-    if ! curl -fsSL -o "$tmp_file" "$download_url"; then
+    if ! curl --connect-timeout 10 --max-time 60 -fsSL -o "$tmp_file" "$download_url"; then
         rm -f "$tmp_file"; return 1
     fi
     if ! bash -n "$tmp_file"; then
@@ -121,32 +121,30 @@ show_menu() {
     echo -e "${CYAN}          Caesar 蜜汁 Mihomo 管理工具             ${PLAIN}"
     echo -e "${CYAN}=================================================${PLAIN}"
     echo -e "  ${GREEN}1.${PLAIN} 安装 / 管理 Mihomo 入站节点 (17 种协议合一)"
-    echo -e "  ${YELLOW}2.${PLAIN} Mihomo 服务端分流配置 (Routing)"
-    echo -e "  ${CYAN}3.${PLAIN} 还原 / 测试 Mihomo 配置 (Restore)"
-    echo -e "  ${GREEN}4.${PLAIN} GeoIP / GeoSite 立即更新"
-    echo -e "  ${RED}5.${PLAIN} 卸载 Mihomo 及相关文件"
+    echo -e "  ${CYAN}2.${PLAIN} Mihomo 网络与 DNS 设置 (IPv6 开关 / DNS 解析)"
+    echo -e "  ${YELLOW}3.${PLAIN} Mihomo 服务端分流配置 (Routing)"
+    echo -e "  ${CYAN}4.${PLAIN} 还原 / 测试 Mihomo 配置 (Restore)"
+    echo -e "  ${GREEN}5.${PLAIN} GeoIP / GeoSite 立即更新"
+    echo -e "  ${RED}6.${PLAIN} 卸载 Mihomo 及相关文件"
     echo "-------------------------------------------------"
-    echo -e "  ${GREEN}6.${PLAIN} 安装 / 管理 Realm 端口转发 (独立服务)"
-    echo -e "  ${GREEN}7.${PLAIN} 安装 / 管理 DNAT 内核端口转发"
-    echo -e "  ${GREEN}8.${PLAIN} 安装 / 管理 Snell v6 服务端 (独立服务)"
-    echo -e "  ${GREEN}9.${PLAIN} 安装 / 管理 Snell v4/v5 服务端 (Legacy)"
+    echo -e "  ${GREEN}7.${PLAIN} 安装 / 管理 Realm 端口转发 (独立服务)"
+    echo -e "  ${GREEN}8.${PLAIN} 安装 / 管理 DNAT 内核端口转发"
     echo "-------------------------------------------------"
-    echo -e "  ${CYAN}10.${PLAIN} 更新此管理脚本"
+    echo -e "  ${CYAN}9.${PLAIN} 更新此管理脚本"
     echo -e "  ${CYAN}0.${PLAIN} 退出脚本"
     echo -e "${CYAN}=================================================${PLAIN}"
 
-    read -rp " 请输入选项 [0-10]: " choice
+    read -rp " 请输入选项 [0-9]: " choice
     case "$choice" in
         1) pull_and_run "install_mihomo.sh" "打开 Mihomo 入站管理面板" ;;
-        2) pull_and_run "mihomo_routing.sh" "进入分流配置工具" ;;
-        3) pull_and_run "mihomo_restore.sh" "进入配置还原工具" ;;
-        4) pull_and_run "update_geo.sh" "更新 GeoIP/GeoSite" ;;
-        5) pull_and_run "uninstall_mihomo.sh" "执行卸载程序" ;;
-        6) pull_and_run "install_realm.sh" "打开 Realm 转发向导" ;;
-        7) pull_and_run "install_dnat.sh" "打开 DNAT 转发管理" ;;
-        8) pull_and_run "install_snell.sh" "打开 Snell v6 管理面板" ;;
-        9) pull_and_run "install_snell_legacy.sh" "打开 Snell v4/v5 管理面板" ;;
-        10) update_self ;;
+        2) pull_and_run "mihomo_network.sh" "打开 Mihomo 网络与 DNS 设置" ;;
+        3) pull_and_run "mihomo_routing.sh" "进入分流配置工具" ;;
+        4) pull_and_run "mihomo_restore.sh" "进入配置还原工具" ;;
+        5) pull_and_run "update_geo.sh" "更新 GeoIP/GeoSite" ;;
+        6) pull_and_run "uninstall_mihomo.sh" "执行卸载程序" ;;
+        7) pull_and_run "install_realm.sh" "打开 Realm 转发向导" ;;
+        8) pull_and_run "install_dnat.sh" "打开 DNAT 转发管理" ;;
+        9) update_self ;;
         0) echo -e "${GREEN}感谢使用此脚本，再见！${PLAIN}"; exit 0 ;;
         *) echo -e "${RED}无效输入，请重新选择。${PLAIN}"; sleep 1 ;;
     esac
