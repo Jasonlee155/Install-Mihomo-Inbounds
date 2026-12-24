@@ -36,14 +36,14 @@ tmp_dir="$(mktemp -d "${GEO_DIR}/.geo-update.XXXXXX")"
 cleanup() { rm -rf "$tmp_dir"; }
 trap cleanup EXIT HUP INT TERM
 
-if curl -fsSL -o "$tmp_dir/geoip.metadb" "$DOWNLOAD_URL_GEOIP" && [[ -s "$tmp_dir/geoip.metadb" ]]; then
+if curl --connect-timeout 15 --max-time 120 -fsSL -o "$tmp_dir/geoip.metadb" "$DOWNLOAD_URL_GEOIP" && [[ -s "$tmp_dir/geoip.metadb" ]]; then
     log "geoip.metadb 下载成功"
 else
     log "Error: geoip.metadb 下载失败"
     exit 1
 fi
 
-if curl -fsSL -o "$tmp_dir/geosite.dat" "$DOWNLOAD_URL_GEOSITE" && [[ -s "$tmp_dir/geosite.dat" ]]; then
+if curl --connect-timeout 15 --max-time 120 -fsSL -o "$tmp_dir/geosite.dat" "$DOWNLOAD_URL_GEOSITE" && [[ -s "$tmp_dir/geosite.dat" ]]; then
     log "geosite.dat 下载成功"
 else
     log "Error: geosite.dat 下载失败"
