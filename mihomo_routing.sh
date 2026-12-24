@@ -18,7 +18,7 @@ CONFIG_FILE="/usr/local/etc/mihomo/config.yaml"
 SCRIPT_PATH="/usr/bin/mihomo-routing"
 MIHOMO_BIN="/usr/local/bin/mihomo"
 MIHOMO_DIR="/usr/local/etc/mihomo"
-BASE_URL="${MIHOMO_BASE_URL:-https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/main}"
+BASE_URL="${MIHOMO_BASE_URL:-https://raw.githubusercontent.com/jasonlee155/Install-Mihomo-Inbounds/main}"
 
 die()     { echo -e "${RED}[ERROR] $*${PLAIN}" >&2; exit 1; }
 info()    { echo -e "${GREEN}[INFO] $*${PLAIN}"; }

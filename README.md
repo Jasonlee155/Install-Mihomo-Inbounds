@@ -20,7 +20,7 @@
 统一下载并唤起 Mihomo 入站、分流、还原、卸载以及 Realm / DNAT / Snell 等全部模块：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/main/mihomo_manager.sh -o mihomo_manager.sh && chmod +x mihomo_manager.sh && sudo ./mihomo_manager.sh
+curl -fsSL https://raw.githubusercontent.com/jasonlee155/Install-Mihomo-Inbounds/main/mihomo_manager.sh -o mihomo_manager.sh && chmod +x mihomo_manager.sh && sudo ./mihomo_manager.sh
 ```
 
 安装后随时输入 `mihomo-manager` 即可唤起主菜单。
@@ -28,7 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/mai
 ### 方式 2：Mihomo 全协议入站脚本 (`install_mihomo.sh`)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/main/install_mihomo.sh -o install_mihomo.sh && chmod +x install_mihomo.sh && sudo ./install_mihomo.sh
+curl -fsSL https://raw.githubusercontent.com/jasonlee155/Install-Mihomo-Inbounds/main/install_mihomo.sh -o install_mihomo.sh && chmod +x install_mihomo.sh && sudo ./install_mihomo.sh
 ```
 
 运行后自动注册快捷命令 `mihomo-inbounds`。支持以下三种用法：

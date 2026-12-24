@@ -16,7 +16,7 @@ CYAN='\033[96m'
 PLAIN='\033[0m'
 
 # --- 仓库配置 (可用环境变量 MIHOMO_BASE_URL 覆盖) ---
-BASE_URL="${MIHOMO_BASE_URL:-https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/main}"
+BASE_URL="${MIHOMO_BASE_URL:-https://raw.githubusercontent.com/jasonlee155/Install-Mihomo-Inbounds/main}"
 
 # --- 本地路径 ---
 RULES_FILE="/etc/dnat_rules.conf"       # 规则清单: 标签|协议|监听端口|目标地址|目标端口

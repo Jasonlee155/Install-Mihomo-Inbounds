@@ -20,7 +20,7 @@ CLIENT_STATE_DIR="/root"
 MIHOMO_BIN="/usr/local/bin/mihomo"
 
 # --- Github 更新地址 ---
-GITHUB_USER="D3-3109"
+GITHUB_USER="jasonlee155"
 GITHUB_REPO="Install-Mihomo-Inbounds"
 GITHUB_BRANCH="main"
 UPDATE_URL="https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/mihomo_restore.sh"
