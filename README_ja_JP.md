@@ -9,7 +9,7 @@ Xray の TCP コネクションリーク問題を解消するため Mihomo (Meta
 ### 1. 統合管理メニュー (`mihomo_manager.sh`)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/main/mihomo_manager.sh -o mihomo_manager.sh && chmod +x mihomo_manager.sh && sudo ./mihomo_manager.sh
+curl -fsSL https://raw.githubusercontent.com/jasonlee155/Install-Mihomo-Inbounds/main/mihomo_manager.sh -o mihomo_manager.sh && chmod +x mihomo_manager.sh && sudo ./mihomo_manager.sh
 ```
 
 導入後は `mihomo-manager` でいつでも起動できます。
@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/mai
 ### 2. Mihomo 全プロトコル統合スクリプト (`install_mihomo.sh`)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/main/install_mihomo.sh -o install_mihomo.sh && chmod +x install_mihomo.sh && sudo ./install_mihomo.sh
+curl -fsSL https://raw.githubusercontent.com/jasonlee155/Install-Mihomo-Inbounds/main/install_mihomo.sh -o install_mihomo.sh && chmod +x install_mihomo.sh && sudo ./install_mihomo.sh
 ```
 
 ```bash

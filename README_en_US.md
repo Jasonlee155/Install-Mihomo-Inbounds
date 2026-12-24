@@ -9,7 +9,7 @@ Uses Mihomo (Meta Kernel) as the proxy server core to eliminate Xray's TCP conne
 ### Option 1: Global Toolbox Menu (`mihomo_manager.sh`)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/main/mihomo_manager.sh -o mihomo_manager.sh && chmod +x mihomo_manager.sh && sudo ./mihomo_manager.sh
+curl -fsSL https://raw.githubusercontent.com/jasonlee155/Install-Mihomo-Inbounds/main/mihomo_manager.sh -o mihomo_manager.sh && chmod +x mihomo_manager.sh && sudo ./mihomo_manager.sh
 ```
 
 Once installed, run `mihomo-manager` anytime.
@@ -17,7 +17,7 @@ Once installed, run `mihomo-manager` anytime.
 ### Option 2: Unified Mihomo Inbound Script (`install_mihomo.sh`)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/D3-3109/Install-Mihomo-Inbounds/main/install_mihomo.sh -o install_mihomo.sh && chmod +x install_mihomo.sh && sudo ./install_mihomo.sh
+curl -fsSL https://raw.githubusercontent.com/jasonlee155/Install-Mihomo-Inbounds/main/install_mihomo.sh -o install_mihomo.sh && chmod +x install_mihomo.sh && sudo ./install_mihomo.sh
 ```
 
 Registers `mihomo-inbounds` for interactive use and supports three execution modes:

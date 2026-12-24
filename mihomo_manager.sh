@@ -11,7 +11,7 @@ YELLOW='\033[33m'
 CYAN='\033[96m'
 PLAIN='\033[0m'
 
-GITHUB_USER="D3-3109"
+GITHUB_USER="jasonlee155"
 GITHUB_REPO="Install-Mihomo-Inbounds"
 GITHUB_BRANCH="main"
 BASE_URL="${MIHOMO_BASE_URL:-https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}}"
